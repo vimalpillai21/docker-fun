@@ -1,0 +1,19 @@
+pwd
+cd wordpress repo
+docker compose up -d
+docker compose ls
+check os version of host machine
+cat /etc/os-release
+docker compose exec wordpress /bin/bash ---> ssh into working directory mentioned in compose.yml file
+ls
+cat /etc/os-release
+exit
+go back to host machine
+docker compose exec db /bin/bash
+ls
+clear
+cat /etc/os-release
+yum install wget
+
+
+

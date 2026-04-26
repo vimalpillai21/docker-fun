@@ -1,0 +1,8 @@
+clear
+docker run -d -e MYSQL_ALLOW_EMPTY_PASSWORD=yes --mount source=mysql_db,target=/var/lib/mysql --name mysql mysql:8.2
+docker volume ls
+ls /var/lib/docker/volumes/
+docker run -d -e MYSQL_ALLOW_EMPTY_PASSWORD=yes --mount source=mysql_db,target=/var/lib/mysql --name mysql2 mysql:8.2
+docker volume ls
+docker ps
+

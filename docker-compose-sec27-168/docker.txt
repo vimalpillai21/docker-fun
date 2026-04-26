@@ -1,0 +1,32 @@
+ls
+git clone repo
+ls
+cd Docker_devops/docker_compose
+ls
+docker compose version
+docker compose --help
+docker images
+docker compose build
+docker images
+go to docker compose file and make version of services to 2.0
+then git clone
+docker compose build
+clear
+docker images
+docker compose up
+docker ps -a
+docker compose down
+docker ps -a
+docker images
+clear
+docker images
+docker compose build
+docker images
+docker compose push
+change version of services images to 2.1
+git push // linux PC server
+git pull
+clear
+docker compose build
+docker compose push
+

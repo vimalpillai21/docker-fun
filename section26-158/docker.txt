@@ -1,0 +1,50 @@
+docker run -d -e MYSQL_ALLOW_EMPTY_PASSWORD=yes --mount source=mysql_db,target=/var/lib/mysql --name mysql1 mysql:8.2
+docker ps
+docker run -d -e MYSQL_ALLOW_EMPTY_PASSWORD=yes --mount source=mysql_db,target=/var/lib/mysql --name mysql2 mysql:8.2
+docker ps
+docker volume ls
+clear
+ls /var/lib/docker/volumes/mysql_db/_data/
+docker ps
+cd /var/lib/docker/volumes/mysql_db/_data/
+mkdir test123
+ls
+docker ps
+docker logs container_name
+cd /
+docker ps -a
+
+bind mounts
+
+clear
+mkdir testbind
+ls
+docker run -d --mount type=bind,source=/root/testbind,target=/apps -p 8080:80 --name nginx1 nginx:latest
+docker ps
+ls testbind/
+
+go to container bash
+docker ps
+ls testbind/
+cd testbind/
+docker inspect nginx1
+clear
+pwd
+mkdir nginx_app
+touch nginxbind
+
+container
+docker exec -it nginx1 bash
+cd /apps
+ls
+ls
+ls
+
+container 2
+docker run -d --mount type=bind,source=/root/testbind,target=/apps -p 8081:80 --name nginx2 nginx:latest
+docker ps
+docker exec -it nginx2 bash
+cd /apps/
+ls
+ls
+

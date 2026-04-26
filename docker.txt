@@ -1,0 +1,284 @@
+docker info
+docker version
+docker container ls
+docker container ls -a
+docker container run --publish 8080:80 nginx
+docker container run --publish 8080:80 --detach nginx
+docker container run --publish 8081:80 --detach nginx
+docker container ls
+docker ps - old way
+
+docker container stop id/name
+docker container ls
+docker container ls -a
+run - new container
+start - existing container
+docker container run --publish 80:80 --detach --name <name> <image name>
+docker container run -p 80:80 -d --name <name> <image name>
+docker container logs <container_name>/<container_id>
+docker container top <container_id> - processes running in docker container
+ps -ef | grep nginx
+docker container rm id1 id2 id3 name4
+docker container ls -a
+
+docker run --name custom-mysql -e MYSQL_ROOT_PASSWORD=123456 -d mysql
+docker container ls
+
+Docker monitoring
+
+docker stats [container_name or container_id] 
+docker stats nginx2
+docker top nginx2
+docker container ls
+docker inspect [container_name or container_id] for running containers
+docker stats custom-mysql
+
+docker run -it [image_name or image_id] [command]
+docker container ls
+docker rm -f nginx2 custom_mysql - remove running container
+docker container ls
+docker container run -p 8080:80 -d -it --name nginx nginx
+docker container ls
+docker rm -f nginx
+docker container run -p 8080:80 -it --name nginx nginx /bin/bash
+in the container
+ls
+cat docker-entrypoint.sh
+clear
+find / -name 'index.html' // nginx index html file
+cat index.html
+exit
+docker container ls
+docker container ls -a
+
+Run commands in Running Containers
+docker exec [options] [container_name or container_id] [command]
+docker exec -it custom-mysql touch /tmp/vimal
+docker exec -it custom-mysql /bin/bash
+cd /tmp
+ls 
+pwd
+cd ..
+ls
+mysql -u root -p <<password in prompt>>
+exit
+exit
+docker exec -it custom-mysql mysql -u root -p
+create database vimal
+show databases;
+docker container ls
+docker exec -it custom-mysql mysql -u root -p
+show databases;
+
+
+
+docker container ls
+docker rm -rf mysql
+docker container ls
+docker container run -d -e MARIADB_USER=db  -e MARIADB_PASSWORD=db_pass -e MARIADB_DATABASE=frontend_app -e MARIA_ROOT_PASSWORD=mariadb_root_pass mariadb
+docker container ls
+docker rm -f <<cont_id>>
+docker container run -d -e MARIADB_USER=db  -e MARIADB_PASSWORD=db_pass -e MARIADB_DATABASE=frontend_app -e MARIA_ROOT_PASSWORD=mariadb_root_pass --name my_backend_db mariadb
+docker stats my_backend_db
+remember the env values for db login
+
+docker container run -d -e WORDPRESS_DB_HOST=my_backend_db -e WORDPRESS_DB_USER=db_user -e WORDPRESS_DB_PASSWORD=db_pass -e WORDPRESS_DB_NAME=frontend_app --name my_fnt_app wordpress
+
+docker container ls
+docker rm -rf <wordpress c id>
+docker container run -d -e WORDPRESS_DB_HOST=my_backend_db -e WORDPRESS_DB_USER=db_user -e WORDPRESS_DB_PASSWORD=db_pass -e WORDPRESS_DB_NAME=frontend_app -p 8080:80 --name my_fnt_app wordpress
+docker container ls
+check wordpress app in browser
+docker container logs my_backend_db
+docker container ls
+docker rm -rf <remove both container>
+
+docker network create mynetwork
+docker container ls
+docker network ls
+docker container run -d -e MARIADB_USER=db  -e MARIADB_PASSWORD=db_pass -e MARIADB_DATABASE=frontend_app -e MARIA_ROOT_PASSWORD=mariadb_root_pass --name my_backend_db --network mynetwork mariadb
+
+docker container run -d -e WORDPRESS_DB_HOST=my_backend_db -e WORDPRESS_DB_USER=db_user -e WORDPRESS_DB_PASSWORD=db_pass -e WORDPRESS_DB_NAME=frontend_app -p 8080:80 --name my_fnt_app --network mynetwork wordpress
+
+
+Networking
+
+docker container ls
+docker run -d -p 80:80 --name nginx1 nginx
+docker container ls
+docker inspect nginx1
+docker run -d -p 8081:80 --name nginx2 nginx
+docker inspect nginx2
+docker container ls
+docker exec -it nginx1 /bin/bash
+	ping 172.17.0.3
+	apt update -y, apt install -y iputils-ping
+ping 172.17.0.3
+exit
+docker inspect nginx2 // by default bridge network
+
+docker container run -p <host_port>:<docker_port> -d image
+docker run -d -p 8080:80 --name nginx2 nginx
+docker container ls
+access nginx
+
+docker port <container_id> - check which ports are being used by container
+docker inspect <cid> find docker container ip
+
+docker port nginx1
+docker port nginx2
+docker port my_backend_db
+docker port my_fnt_app
+docker inspect nginx2 - find ip addr
+docker inspect nginx2 -f {{.NetworkSettings.IPAddress}}
+docker inspect nginx1 -f {{.NetworkSettings.IPAddress}}
+
+
+
+Docker: Service Containers
+
+Show all networks
+docker network ls
+
+filter the networks
+to filter the bridge network
+docker network -f driver=bridge
+
+to find all network ids and drivers
+docker network ls --format "{{.ID}}:{{.Driver}}"
+docker network ls
+docker network ls -f driver=bridge
+docker network ls -f name=bridge
+docker network --help
+
+Inspect any network
+docker network inspect
+
+docker network connect mytest_ntw - error
+
+first create
+docker network create mytest_ntw
+clear
+docker network ls - default type is bridge of newly created network
+docker network --help
+docker network inspect mytest_ntw
+docker network inspect bridge
+container section not blank
+
+docker network create mytest_nts
+docker network ls
+docker network create mytest_nts2
+docker network ls
+docker network rm mytest_nts2
+docker network ls
+clear
+docker network ls
+docker network rm bridge
+docker network rm mynetwork
+docker network prune
+docker network ls
+clear
+
+
+docker network ls
+docker network create dns_bridge
+docker network ls
+docker run -d --network dns_bridge -p 8088:80 --name alpine1 nginx:alpine
+docker container ls
+docker inspect alpine1 -f {{.NetworkSettings.IPAddress}}
+docker inspect alpine1
+docker run -d --network dna_bridge -p 8090:80 --name alpine2 nginx:alpine
+docker network inspect dns_bridge
+docker inspect alpine1
+docker inspect alpine2
+clear
+
+docker exec -it alpine1 ping alpine2 // DNS working
+docker exec -it alpine2 ping alpine1 // DNS working
+
+clear
+docker container ls
+docker exec -it alpine2 ping nginx1 // different network error
+
+docker container ls
+docker stop alpine2
+docker run -d --network dna_bridge -p 8091:80 --name alpine3 nginx:alpine
+docker container ls -a
+docker network inspect dns_bridge // same ip address assign to alpine3 of alpine2 
+
+
+docker container start alpine2
+docker network inspect dns_bridge // new ip for alpine2
+
+# Docker IMAGES
+list images
+docker images
+
+docker pull redis // by default latest tag is used
+docker images
+docker pull redis:alpine
+docker images
+docker pull redis:7.0.14-alpine3.18
+clear
+docker images
+
+
+docker images
+docker pull redis:6.2
+docker pull mysql:8.0
+
+Show Image Layers
+docker history <image_name>
+docker history mysql:8.0
+docker pull mysql:8.0.35
+docker images
+
+docker image tagging
+explicit tagging
+docker tag SOURCE_IMAGE[:TAG] TARGET_IMAGE[:TAG]
+
+docker images
+docker tag wordpress:latest alex_wordpress:0.0.1
+docker images
+
+
+Docker PUSH
+docker login // command to login
+docker image push USER/Image-Name // push to Docker Hub
+clear
+docker images
+docker push alex_wordpress:0.0.1
+docker login // enter docker credentials
+docker push alex_wordpress:0.0.1
+docker push anshuldevops/alex_wordpress:0.0.1
+docker images
+docker tag redis:alpine anshuldevops/redis_test:0.0.1
+clear
+docker images
+docker push anshuldevops/redis_test:0.0.1
+clear
+
+docker tag redis:alpine anshuldevops/redis_test:0.0.2
+docker push anshuldevops/redis_test:0.0.2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,12 @@
+cd ..
+git pull
+cd into it
+docker compose up
+docker compose -f custom-application.yml up -d
+clear
+docker images
+git pull
+docker compose -f custom-application.yml up -d
+docker ps -a
+go to browser and access port 3000
+

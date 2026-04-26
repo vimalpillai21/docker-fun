@@ -1,0 +1,16 @@
+docker container ps
+ls
+cd wordpress repo
+docker compose up -d
+clear
+docker compose ls
+docker compose logs
+docker compose logs wordpress
+docker compose logs db
+docker compose logs --tail=5
+docker compose logs db --tail=5
+docker compose logs --follow
+docker compose logs --tail=5 --follow
+
+
+

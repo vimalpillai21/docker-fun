@@ -1,0 +1,62 @@
+docker run -it -d -p 8080:80 --name nginx nginx:latest
+docker ps
+check nginx on browser
+docker exec -it nginx bash
+cd /usr/share/nginx/html
+vi index.html || edit the file and add extra data
+apt list --installed
+go to browser and refresh
+exit
+docker ps
+docker rm -f nginx-container
+docker run -it -d -p 8080:80 --name nginx nginx:latest || data is gone
+
+
+
+class 157
+docker images
+docker pull mysql:8.2
+docker images
+clear
+docker run -d -e MYSQL_ALLOW_EMPTY_PASSWORD=yes --name mysql mysql:8.2
+docker ps
+docker exec -it mysql bash
+cd /var/lib/mysql
+ls
+cd mysql
+exit
+cd /var/lib/
+ls
+docker inspect mysql
+check volume location on host
+cd /var/lib/docker/volumes/
+ls
+cd <vol_id>
+ls
+cd _data
+ls
+
+docker exec -it mysql bash
+ls /var/lib/mysql
+exit
+currently in the /var/lib/docker/volumes/vol_id/_data
+clear
+docker ps
+docker rm -f <cont_id>
+docker ps
+ls
+cd /
+clear
+docker volume ls
+docker volume inspect <vol_id>
+docker volume inspect <vol_id>
+docker volume prune -a
+docker volume ls
+
+
+
+
+
+
+
+

@@ -1,0 +1,54 @@
+docker ps -a
+docker container stop nginx
+docker container rm 456 aa1
+docker ps -a
+clear
+ifconfig
+get the ip of host remote server
+docker container run -d --name nginx-test -p 80:80 nginx
+go to ip:80, check nginx welcome page
+docker container stop nginx-test
+check again welcome page
+docker container start nginx-test
+check again welcome page
+clear
+docker exec -it nginx-test bash
+cd /usr/share/nginx/html
+ls
+cat html files
+cat index.html
+clear
+exit
+docker ps
+docker stop nginx-test
+docker container rm nginx-test
+mkdir testnginx
+cd testnginx
+pwd
+docker container run -d --name nginx-bind -p 80:80 --mount type=bind,
+source="$(pwd)",target=/usr/share/nginx/html nginx
+ls
+
+another terminal
+docker ps
+docker exec -it nginx-bind bash
+cd /usr/share/nginx/html
+ls
+no data
+refresh page in browser
+no data shown --> no file present
+
+in first terminal
+touch testindex.html
+ls
+vi testindex.html
+add html data to file
+save the file
+
+in another terminal
+ls
+
+go to browser and enter testindex.html 
+
+
+

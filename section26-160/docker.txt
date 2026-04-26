@@ -1,0 +1,70 @@
+docker ps
+docker run -d --name mysqldb1 mysql:8.0
+
+docker ps -a
+docker logs mysqldb1
+
+docker rm -r mysqldb1
+clear
+docker run -d -e MYSQL_ROOT_PASSWORD=mysqlpass123 --mount source=mysql_db, target=/var/lib/mysql --name mysqldb_1 mysql:8.0
+docker ps
+docker inspect mysqldb_1
+go to mount location
+clear
+docker inspect mysqldb_1
+mysql -u root -p mysqlpass123 -h IP -p 3306
+sudo apt install mysql-client
+clear
+mysql -u root -p mysqlpass123 -h IP -p 3306
+clear
+mysql -u root -h IP -P 3306 -p
+enter password
+mysql> 
+show databases;
+system clear
+CREATE DATABASE IF NOT EXISTS sample_database;
+show databases;
+use sample_database;
+show tables;
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+show tables;
+system clear
+INSERT INTO users (name, email)
+VALUES 
+('Alice', 'alice@example.com'),
+('Bob', 'bob@example.com');
+select * from users;
+exit 
+clear
+cd /var/lib/docker/volumes/mysql_db/_data/
+ls
+cd sample_database
+ls
+cd /
+cd root/
+clear
+docker ps
+docker rm -f mysqldb_1
+docker ps -a
+cd /var/lib/docker/volumes/mysql_db/_data/
+ls
+cd root/
+ls
+clear
+docker run -d -e MYSQL_ROOT_PASSWORD=mysqlpass123 --mount source=mysql_db, target=/var/lib/mysql --name mysqldb_2 mysql:8.2
+
+
+docker ps -a 
+docker inspect mysqldb_2
+clear
+mysql -u root -h IP -P 3306 -p
+enter password
+show databases;
+use sample_database;
+show tables;
+select * from users;

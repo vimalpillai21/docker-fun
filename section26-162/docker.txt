@@ -1,0 +1,40 @@
+docker run -d -p 8080:80 --name nginx_1 nginx:latest
+copy ip address and access nginx page
+docker exec -it nginx_1 /bin/bash
+clear
+cd /usr/share/nginx/html
+ls
+2 files listed
+go to browser --> url/index.html
+url/50x.html
+cat 50x.html
+cat index.html
+exit
+clear
+docker rm -f nginx_1
+mkdir testnginx
+docker run -d -p 8080:80 --mount type=bind,source=/root/testnginx,
+target=/usr/share/nginx/html --name nginx_1 nginx
+docker ps
+go to browser refresh webpage url
+docker run -d -p 8081:80 --mount type=bind,source=/root/testnginx,
+target=/usr/share/nginx/html --name nginx_2 nginx
+docker ps
+go to localhost:8081 and refresh page
+docker inspect nginx_2
+clear
+docker inspect nginx_1
+cd testnginx
+ls
+nano index.html and add some content and save it
+refresh urls from 2 containers
+add more content to the index.html
+refresh urls from 2 containers
+docker run -d -p 8082:80 --mount type=bind,source=/root/testnginx,
+target=/usr/share/nginx/html --name nginx_3 nginx
+refresh urls from 3 containers
+
+
+
+
+

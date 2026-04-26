@@ -1,0 +1,47 @@
+docker images
+docker image prune -a
+docker images
+docker ps
+mkdir customimage
+cd customimage
+vi Dockerfile
+copy paste
+ls
+docker build -t anshuldevops/nginx_custom:0.0.1 .
+clear
+docker images
+docker inspect anshuldevops/nginx_custom:0.0.1
+clear
+cd ..
+docker build -t anshuldevops/nginx_custom:0.0.2 customimage/
+
+docker run -it -p 8080:80 --name nginx nginx
+docker run -it -d -p 8080:80 --name nginx nginx
+docker exec -it nginx bash
+cd /usr/share/nginx/html/
+ls
+cat index.html
+exit
+mkdir extend_image
+docker build -t anshuldevops/nginx_extended:0.0.1 extend_image/
+docker images
+docker run -it -d -p 8081:80 --name nginx_extend anshuldevops/nginx_extended:0.0.1
+vi extend_image/index.html
+docker build -t anshuldevops/nginx_extended:0.0.2 extend_image/
+docker images
+docker ps
+docker rm -f nginx_extend
+clear
+docker run -it -d -p 8081:80 --name nginx_extend anshuldevops/nginx_extended:0.0.2
+
+
+
+
+
+
+
+
+
+
+
+

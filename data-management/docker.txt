@@ -1,0 +1,61 @@
+docker pull mysql
+docker inspect mysql:latest
+docker run -d --name mysqldb -e MYSQL_ALLOW_EMPTY_PASSWORD=True mysql
+docker ps
+docker inspect mysql
+check mount and go to that location in Host Machine
+ls
+pwd
+cd
+docker ps
+docker volume ls
+docker run -d --name mysqldb2 -e MYSQL_ALLOW_EMPTY_PASSWORD=True mysql
+clear
+docker ps
+docker volume ls
+docker container stop mysqldb mysqldb2
+docker ps
+docker volume ls
+both volumes exists
+docker volume inspect <volume_id>
+clear
+docker run -d --name mysqldb3 -e MYSQL_ALLOW_EMPTY_PASSWORD=True --mount source=mysql-db,destination=/var/lib/mysql mysql
+docker volume ls --> mysql-db
+docker container stop mysqldb3
+docker volume ls
+docker run -d --name mysqldb4 -e MYSQL_ALLOW_EMPTY_PASSWORD=True --mount source=mysql-db,destination=/var/lib/mysql mysql
+docker volume ls
+
+Bind Mounts
+
+clear
+pwd
+mkdir dockerbind
+cd dockerbind/
+pwd
+docker container run -d --name nginxbind --mount type=bind,source=$(pwd),target=/app nginx
+docker ps
+clear
+docker inspect nginxbind
+docker exec -it nginxbind bash
+ls
+cd /app
+ls 
+ls -al
+
+// in host terminal
+clear
+cd dockerbind/
+pwd
+echo "Hi, This is customfile" > test.txt
+ls
+
+go to container shell
+ls --> test.txt
+
+host shell
+touch anshultest.txt
+
+go to container shell
+ls -al
+

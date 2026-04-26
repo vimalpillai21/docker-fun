@@ -1,0 +1,12 @@
+cd ..
+cd docker-compose-repo
+ls
+docker compose up
+docker ps -a
+docker compose down
+docker ps -a
+refresh browser
+docker compose up -d
+refresh browser
+docker ps -a
+

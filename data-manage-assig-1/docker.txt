@@ -1,0 +1,69 @@
+docker ps -a
+docker container stop mysqldb4 nginxbind
+docker ps -a
+docker container rm mysqldb4 nginxbind
+docker ps -a
+clear
+docker container run --name=mysql-test mysql:8.0
+docker ps -a
+docker container rm mysql-test
+docker container run --name=mysql-test -e "MYSQL_ROOT_PASSWORD=mypassword" mysql:8.0
+docker ps
+docker container stop mysql-test
+docker container rm mysql-test
+docker container ps -a
+docker container run -d --name mysql-test -e "MYSQL_ROOT_PASSWORD=mypassword" --mount source=mysql-db,
+target=/var/lib/mysql mysql:8.0
+docker ps
+docker volume ls
+docker inspect mysql-test
+cd /var/lib/docker/volumes/mysql-db/_data
+ls
+clear
+cd /
+
+docker inspect mysql-test // get ip addr and port
+mysql -u root -p mypassword -h <ip> -P 3306
+
+Install the mysql client
+apt install mysql-client // host machine
+mysql -u root -p mypassword -h <ip> -P 3306
+
+mysql entered
+CREATE DATABASE testdb;
+show databases;
+use testdb;
+CREATE TABLE Person (
+    PersonID int,
+    LastName varchar(255),
+    FirstName varchar(255),
+    Address varchar(255),
+    City varchar(255)
+);
+show tables;
+INSERT INTO Persons (PersonID, LastName, FirstName, Address, City)
+VALUES (14, "Pillai","Vimal", "Skagen 216", "Norway");
+INSERT INTO Persons (PersonID, LastName, FirstName, Address, City)
+VALUES (14, "Martin","Mars", "Skagen 215", "Sweden");
+commit;
+Select * from Persons;
+exit;
+clear;
+docker ps
+docker container stop mysql-test
+docker container rm mysql-test
+docker ps -a
+docker container run -d --name mysql-test -e "MYSQL_ROOT_PASSWORD=mypassword" --mount
+source=mysql-db,target=/var/lib/mysql mysql:8.0.15
+docker ps
+docker inspect mysql-test
+copy ip and port
+clear
+mysql -u root -p mypassword -h <ip> -P 3306
+show databases;
+use testdb;
+Select * from Persons;
+
+
+
+
