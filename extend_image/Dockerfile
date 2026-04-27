@@ -1,6 +1,6 @@
 FROM nginx:latest
 LABEL version="0.0.1"
-LABEL maintainer="anshulc55@gmail.com"
+LABEL maintainer="vimalpillai47@gmail.com"
 
 WORKDIR /usr/share/nginx/html
 

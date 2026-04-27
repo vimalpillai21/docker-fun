@@ -8,15 +8,15 @@ ls
 then create the docker file and copy paste
 clear
 cd ..
-docker build -t anshuldevops/custom_python_app:0.0.1 assignment_image/
+docker build -t vimalpillai/custom_python_app:0.0.1 assignment_image/
 clear
 docker images
 docker login
-docker push anshuldevops/custom_python_app:0.0.1
+docker push vimalpillai/custom_python_app:0.0.1
 clear
-docker image rm anshuldevops/custom_python_app:0.0.1
+docker image rm vimalpillai/custom_python_app:0.0.1
 docker images
-docker run -it -d anshuldevops/custom_python_app:0.0.1
+docker run -it -d vimalpillai/custom_python_app:0.0.1
 clear
 docker ps
 docker ps -a

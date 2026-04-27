@@ -250,16 +250,16 @@ docker images
 docker push alex_wordpress:0.0.1
 docker login // enter docker credentials
 docker push alex_wordpress:0.0.1
-docker push anshuldevops/alex_wordpress:0.0.1
+docker push vimalpillai/alex_wordpress:0.0.1
 docker images
-docker tag redis:alpine anshuldevops/redis_test:0.0.1
+docker tag redis:alpine vimalpillai/redis_test:0.0.1
 clear
 docker images
-docker push anshuldevops/redis_test:0.0.1
+docker push vimalpillai/redis_test:0.0.1
 clear
 
-docker tag redis:alpine anshuldevops/redis_test:0.0.2
-docker push anshuldevops/redis_test:0.0.2
+docker tag redis:alpine vimalpillai/redis_test:0.0.2
+docker push vimalpillai/redis_test:0.0.2
 
 
 
